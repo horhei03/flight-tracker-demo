@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Track real-time flight status and information with our modern flight tracker application">
+    <title>Flight Tracker - Real-Time Flight Status</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Energy Beam Background Effect -->
+    <div id="energy-beam-container" class="energy-beam-background"></div>
+    <div class="background-gradient"></div>
+
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M21 16V14L13 9V3.5C13 2.67 12.33 2 11.5 2C10.67 2 10 2.67 10 3.5V9L2 14V16L10 13.5V19L8 20.5V22L11.5 21L15 22V20.5L13 19V13.5L21 16Z"
+                        fill="currentColor" />
+                </svg>
+                <h1>Flight Tracker</h1>
+            </div>
+            <p class="tagline">Real-time flight status and information</p>
+        </header>
+
+        <main class="main-content">
+            <section class="search-section">
+                <div class="search-card glass-card">
+                    <h2>Search for a Flight</h2>
+                    <form id="searchForm" class="search-form">
+                        <div class="input-group">
+                            <label for="flightNumber">Flight Number</label>
+                            <input type="text" id="flightNumber" placeholder="e.g., AA100, DL1234, BA456"
+                                autocomplete="off" required>
+                        </div>
+                        <button type="submit" class="btn-primary">
+                            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M15.5 14H14.71L14.43 13.73C15.41 12.59 16 11.11 16 9.5C16 5.91 13.09 3 9.5 3C5.91 3 3 5.91 3 9.5C3 13.09 5.91 16 9.5 16C11.11 16 12.59 15.41 13.73 14.43L14 14.71V15.5L19 20.49L20.49 19L15.5 14ZM9.5 14C7.01 14 5 11.99 5 9.5C5 7.01 7.01 5 9.5 5C11.99 5 14 7.01 14 9.5C14 11.99 11.99 14 9.5 14Z"
+                                    fill="currentColor" />
+                            </svg>
+                            Search Flight
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <section id="loadingSection" class="loading-section hidden">
+                <div class="loading-spinner">
+                    <div class="spinner"></div>
+                    <p>Searching for flight information...</p>
+                </div>
+            </section>
+
+            <section id="errorSection" class="error-section hidden">
+                <div class="error-card glass-card">
+                    <svg class="error-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM13 17H11V15H13V17ZM13 13H11V7H13V13Z"
+                            fill="currentColor" />
+                    </svg>
+                    <h3>Flight Not Found</h3>
+                    <p id="errorMessage">We couldn't find information for this flight. Please check the flight number
+                        and try again.</p>
+                    <button id="tryAgainBtn" class="btn-secondary">Try Again</button>
+                </div>
+            </section>
+
+            <section id="resultsSection" class="results-section hidden">
+                <div id="flightResults" class="flight-results"></div>
+            </section>
+
+            <section class="recent-searches-section">
+                <div id="recentSearches" class="recent-searches hidden">
+                    <h3>Recent Searches</h3>
+                    <div id="recentSearchesList" class="recent-searches-list"></div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>Flight data updates in real-time • Built with modern web technologies</p>
+        </footer>
+    </div>
+
+    <!-- Energy Beam Effect Script -->
+    <script src="background.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,19 @@
+# OS junk
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# IDEs/Editors
+.vscode/
+.idea/
+*.swp
+*.bak
+
+# Node (in case they add it back)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.next/
+dist/
+build/
